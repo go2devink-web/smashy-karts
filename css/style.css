@@ -1229,18 +1229,6 @@ kbd {
   #hud-mute { top: 16px; bottom: auto; right: auto; left: 176px; }
   #hud-pause { top: 16px; bottom: auto; right: auto; left: 228px; }
 }
-@media (pointer: coarse) and (max-height: 520px) {
-  #joy-base { width: 104px; height: 104px; bottom: 16px; left: 16px; }
-  #joy-knob { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
-  #touch-fire { width: 76px; height: 76px; font-size: 24px; right: 16px; bottom: 18px; }
-  #touch-boost { width: 56px; height: 56px; font-size: 20px; right: 96px; bottom: 84px; }
-  #minimap-wrap { width: 96px; height: 96px; top: 8px; left: 8px; }
-  #hud-bottom-left, #weapon-panel { bottom: 150px; }
-  #hud-mute { left: 112px; top: 8px; }
-  #hud-pause { left: 162px; top: 8px; }
-  #killfeed { display: none; }
-  #scoreboard { top: 8px; right: 8px; }
-}
 
 /* ═══════════ RESPONSIVE ═══════════ */
 @media (max-width: 1024px) {
@@ -1325,6 +1313,29 @@ kbd {
   #killfeed { width: 158px; }
   #hud-bottom-left { width: 50vw; }
   #weapon-panel { max-width: 46vw; }
+}
+
+/* short touch screens (landscape phones): compact everything around the pads */
+@media (pointer: coarse) and (max-height: 520px) {
+  #joy-base { width: 104px; height: 104px; bottom: 16px; left: 16px; }
+  #joy-knob { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+  #touch-fire { width: 76px; height: 76px; font-size: 24px; right: 16px; bottom: 18px; }
+  #touch-boost { width: 56px; height: 56px; font-size: 20px; right: 96px; bottom: 84px; }
+  #minimap-wrap { width: 96px; height: 96px; top: 8px; left: 8px; border-radius: 13px; }
+  #timer-wrap { top: 8px; padding: 4px 12px 5px; }
+  #timer-wrap::before { font-size: 7px; letter-spacing: 0.16em; }
+  #timer { font-size: 18px; }
+  #hud-mute { left: 112px; top: 8px; }
+  #hud-pause { left: 162px; top: 8px; }
+  #hud-bottom-left, #weapon-panel { bottom: 150px; }
+  #killfeed { display: none; }
+  /* compact standings so they clear the weapon panel */
+  #scoreboard { top: 8px; right: 8px; width: 150px; padding: 5px 6px 6px; }
+  #scoreboard::before { font-size: 7px; letter-spacing: 0.16em; padding: 0 2px 4px; }
+  .sb-row { font-size: 9px; padding: 1.5px 4px; gap: 4px; }
+  .sb-rank { width: 10px; font-size: 8.5px; }
+  .sb-dot { width: 6px; height: 6px; }
+  .sb-score { font-size: 10px; min-width: 14px; }
 }
 
 /* shorter desktop windows: keep menu on one screen */

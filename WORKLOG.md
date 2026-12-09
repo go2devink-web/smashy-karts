@@ -21,3 +21,16 @@ combat scripts under `scripts/`. No live deploy - it runs locally via
 
 Next: online multiplayer, extra arenas, power-ups, a local stats screen, and a
 Cloudflare Pages deploy for a public link.
+
+## 2026-12-09 - UI polish pass (arcade shell)
+
+Refined `css/style.css` only (plus three decorative menu spans in `index.html`):
+stronger menu hierarchy with an animated grid, scanlines and floating bokeh,
+shimmering logo and play button, framed HUD panels (minimap corners, match-time
+label, standings header, weapon label), segmented health bar above the red ghost
+layer, flowing boost stripes, card-styled respawn overlay, and tighter pause /
+results cards with scroll safety at short heights. Added responsive rules for
+1366x768, phones and short landscape touch screens, plus a reduced-motion
+fallback. No JS changes.
+
+Next: visual QA on a real device, then Cloudflare Pages deploy.
