@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#140b2e" />
+  <title>Smashy Karts — Arena Battle</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏎️</text></svg>" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="game-root"></div>
+
+    <!-- ══════════ HUD ══════════ -->
+    <div id="hud" class="hidden">
+      <div id="minimap-wrap">
+        <canvas id="minimap" width="180" height="180"></canvas>
+      </div>
+
+      <div id="timer-wrap"><span id="timer">3:00</span></div>
+
+      <div id="scoreboard">
+        <div id="scoreboard-list"></div>
+      </div>
+
+      <div id="killfeed"></div>
+
+      <div id="hud-bottom-left">
+        <div class="label-row"><span class="hud-label">ARMOR</span><span id="health-text">100</span></div>
+        <div id="health-bar"><div id="health-fill"></div><div id="health-ghost"></div></div>
+        <div class="label-row boost-row"><span class="hud-label">BOOST</span></div>
+        <div id="boost-bar"><div id="boost-fill"></div></div>
+      </div>
+
+      <div id="weapon-panel">
+        <div id="weapon-icon">🔫</div>
+        <div id="weapon-info">
+          <span id="weapon-name">BLASTER</span>
+          <span id="weapon-ammo">∞</span>
+        </div>
+        <div id="weapon-cooldown"></div>
+      </div>
+
+      <div id="crosshair"><div class="ch-dot"></div><span class="ch-t"></span><span class="ch-b"></span><span class="ch-l"></span><span class="ch-r"></span></div>
+      <div id="hitmarker"><span></span><span></span><span></span><span></span></div>
+
+      <div id="damage-vignette"></div>
+      <div id="center-toast"></div>
+      <div id="countdown"></div>
+
+      <div id="respawn-overlay" class="hidden">
+        <div class="respawn-title">SMASHED!</div>
+        <div id="respawn-by"></div>
+        <div class="respawn-timer">Respawning in <span id="respawn-count">3</span></div>
+      </div>
+
+      <div id="streak-toast"></div>
+      <button id="hud-mute" class="icon-btn" title="Mute (M)">🔊</button>
+      <button id="hud-pause" class="icon-btn" title="Pause (Esc)">⏸</button>
+    </div>
+
+    <!-- ══════════ MAIN MENU ══════════ -->
+    <div id="menu" class="overlay">
+      <div class="menu-bg-glow" aria-hidden="true"></div>
+      <span class="menu-blob b1" aria-hidden="true"></span>
+      <span class="menu-blob b2" aria-hidden="true"></span>
+      <span class="menu-blob b3" aria-hidden="true"></span>
+      <div class="menu-inner">
+        <div class="logo-wrap">
+          <div class="logo-small">WELCOME TO THE</div>
+          <h1 class="logo">
+            <span class="logo-smash">SMASHY</span>
+            <span class="logo-karts">KARTS</span>
+          </h1>
+          <div class="logo-tag">8 KARTS · 1 ARENA · NO MERCY</div>
+        </div>
+
+        <div class="menu-panel">
+          <label class="field-label" for="player-name">YOUR NAME</label>
+          <input id="player-name" class="name-input" maxlength="12" value="Rookie" autocomplete="off" spellcheck="false" />
+
+          <div class="seg-row">
+            <div class="seg-group">
+              <span class="field-label">RIVALS</span>
+              <div class="segments" id="bot-seg">
+                <button data-bots="3">3</button>
+                <button data-bots="5" class="active">5</button>
+                <button data-bots="7">7</button>
+              </div>
+            </div>
+            <div class="seg-group">
+              <span class="field-label">DIFFICULTY</span>
+              <div class="segments" id="diff-seg">
+                <button data-diff="easy">CHILL</button>
+                <button data-diff="normal" class="active">NORMAL</button>
+                <button data-diff="hard">INSANE</button>
+              </div>
+            </div>
+          </div>
+
+          <button id="play-btn" class="big-btn">START SMASHING <span class="btn-arrow">▶</span></button>
+
+          <div class="controls-hint">
+            <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> drive</div>
+            <div><kbd>SPACE</kbd> shoot</div>
+            <div><kbd>SHIFT</kbd> boost</div>
+            <div><kbd>ESC</kbd> pause</div>
+          </div>
+        </div>
+        <div class="menu-footer">First to <b>20</b> smashes wins · 3 minute mayhem · pick up weapon crates</div>
+      </div>
+    </div>
+
+    <!-- ══════════ PAUSE ══════════ -->
+    <div id="pause" class="overlay hidden">
+      <div class="pause-card">
+        <h2>PAUSED</h2>
+        <button id="resume-btn" class="big-btn">RESUME</button>
+        <button id="restart-btn" class="ghost-btn">RESTART MATCH</button>
+        <button id="quit-btn" class="ghost-btn">QUIT TO MENU</button>
+        <div class="pause-controls">WASD drive · SPACE shoot · SHIFT boost · M mute</div>
+      </div>
+    </div>
+
+    <!-- ══════════ GAME OVER ══════════ -->
+    <div id="gameover" class="overlay hidden">
+      <div class="over-card">
+        <div id="over-title" class="over-title">VICTORY!</div>
+        <div id="over-sub" class="over-sub">You smashed the competition</div>
+        <div id="over-stats" class="over-stats"></div>
+        <div id="over-board" class="over-board"></div>
+        <div class="over-buttons">
+          <button id="again-btn" class="big-btn">PLAY AGAIN</button>
+          <button id="menu-btn" class="ghost-btn">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ TOUCH ══════════ -->
+    <div id="touch-controls" class="hidden">
+      <div id="joy-base"><div id="joy-knob"></div></div>
+      <button id="touch-boost" class="touch-btn boost">⚡</button>
+      <button id="touch-fire" class="touch-btn fire">🔥</button>
+    </div>
+
+    <div id="loading-screen">
+      <div class="load-kart">🏎️</div>
+      <div class="load-text">WARMING UP ENGINES…</div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

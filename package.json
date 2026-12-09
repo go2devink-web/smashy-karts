@@ -1,0 +1,11 @@
+{
+  "name": "smashy-karts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Smashy Karts - arcade kart battle arena in the browser",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}
