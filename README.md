@@ -4,6 +4,8 @@ A fast, silly 3D kart battle arena that runs in your web browser. You and up to 
 
 Inspired by Smash Karts. Everything is built from simple shapes and code: no downloaded art packs, no audio files, no build tools.
 
+**Play it online:** https://smashy-karts.smashy-karts.workers.dev
+
 ## Run it
 
 You need [Node.js](https://nodejs.org) installed (version 18 or newer).

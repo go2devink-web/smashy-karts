@@ -6,6 +6,11 @@
   "description": "Smashy Karts - arcade kart battle arena in the browser",
   "scripts": {
     "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "deploy": "wrangler deploy",
+    "preview": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4.172.1"
   }
 }

@@ -158,6 +158,10 @@ export class UI {
   /* ───────────── HUD ───────────── */
   setHealth(hp, max = 100) {
     const pct = clamp(hp / max, 0, 1);
+    const shown = Math.max(0, Math.ceil(hp));
+    if (this._lastHpPct === pct && this._lastHpText === shown) return;
+    this._lastHpPct = pct;
+    this._lastHpText = shown;
     this.el.healthFill.style.transform = `scaleX(${pct})`;
     this.el.healthFill.classList.toggle('low', pct <= 0.3);
     this.el.healthText.textContent = String(Math.max(0, Math.ceil(hp)));
@@ -187,12 +191,18 @@ export class UI {
   }
 
   setTimer(seconds) {
-    this.el.timer.textContent = formatTime(seconds);
+    const text = formatTime(seconds);
+    if (text === this._lastTimerText) return;
+    this._lastTimerText = text;
+    this.el.timer.textContent = text;
     this.el.timer.classList.toggle('low', seconds <= 30);
   }
 
   updateScoreboard(karts) {
     const sorted = [...karts].sort((a, b) => b.score - a.score || a.deaths - b.deaths || a.name.localeCompare(b.name));
+    const key = sorted.map((k) => `${k.name}:${k.score}:${k.deaths}`).join('|');
+    if (key === this._sbKey) return;
+    this._sbKey = key;
     let html = '';
     sorted.forEach((k, i) => {
       const color = '#' + k.color.toString(16).padStart(6, '0');

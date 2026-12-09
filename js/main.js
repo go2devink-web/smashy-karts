@@ -768,13 +768,13 @@ class Game {
       } else {
         const fwd = p.getForward(this._fwd);
         const speed = p.vel.length();
-        const back = 10.4 + speed * 0.09;
+        const back = 8.9 + speed * 0.075;
         desired = this._camTarget.set(
           p.pos.x - fwd.x * back,
-          p.pos.y + 5.3 + speed * 0.025,
+          p.pos.y + 4.7 + speed * 0.022,
           p.pos.z - fwd.z * back,
         );
-        const ahead = 4.5 + speed * 0.1;
+        const ahead = 5.2 + speed * 0.1;
         look = this._lookTarget.set(p.pos.x + fwd.x * ahead, p.pos.y + 1.7, p.pos.z + fwd.z * ahead);
         const posLambda = 1 - Math.exp(-8 * dt);
         this.camPos.lerp(desired, posLambda);
@@ -788,6 +788,10 @@ class Game {
     }
 
     camera.position.copy(this.camPos);
+    // Keep the chase camera inside the arena so it never clips through the walls.
+    const camLimit = this.arenaHalf - 2.0;
+    camera.position.x = clamp(camera.position.x, -camLimit, camLimit);
+    camera.position.z = clamp(camera.position.z, -camLimit, camLimit);
     if (this.shakeAmt > 0.001) {
       camera.position.x += (Math.random() - 0.5) * this.shakeAmt * 1.1;
       camera.position.y += (Math.random() - 0.5) * this.shakeAmt * 0.9;
@@ -807,8 +811,8 @@ class Game {
     const p = this.player;
     if (p) {
       const fwd = p.getForward(new THREE.Vector3());
-      this.camPos.set(p.pos.x - fwd.x * 10.4, p.pos.y + 5.3, p.pos.z - fwd.z * 10.4);
-      this.camLook.set(p.pos.x + fwd.x * 4.5, p.pos.y + 1.7, p.pos.z + fwd.z * 4.5);
+      this.camPos.set(p.pos.x - fwd.x * 8.9, p.pos.y + 4.7, p.pos.z - fwd.z * 8.9);
+      this.camLook.set(p.pos.x + fwd.x * 5.2, p.pos.y + 1.7, p.pos.z + fwd.z * 5.2);
     } else {
       this.camPos.set(0, 32, 50);
       this.camLook.set(0, 2, 0);

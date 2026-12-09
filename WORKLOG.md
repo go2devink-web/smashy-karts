@@ -22,6 +22,20 @@ combat scripts under `scripts/`. No live deploy - it runs locally via
 Next: online multiplayer, extra arenas, power-ups, a local stats screen, and a
 Cloudflare Pages deploy for a public link.
 
+## 2026-12-09 - Live deploy and final polish
+
+Fixed the bot fire logic (reaction timer could lock up behind a tiny negative
+value), so bots now actively fight and score. Tightened the chase camera, raised
+the floating center ornament out of the driving view, and shipped a full UI
+polish pass (menu, HUD, pause, results, mobile layout).
+
+Deployed the static site to Cloudflare Workers (static assets) at
+https://smashy-karts.smashy-karts.workers.dev and updated the README with the
+live link and deploy commands.
+
+Next: online multiplayer, more arenas, more power-ups.
+
+
 ## 2026-12-09 - UI polish pass (arcade shell)
 
 Refined `css/style.css` only (plus three decorative menu spans in `index.html`):

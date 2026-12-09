@@ -1,0 +1,17 @@
+# Files that are only for development and must not be served publicly.
+node_modules
+.git
+.wrangler
+test
+scripts
+dist
+README.md
+WORKLOG.md
+package.json
+package-lock.json
+server.js
+wrangler.jsonc
+.gitignore
+.assetsignore
+.dev.vars*
+.env*
