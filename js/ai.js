@@ -6,8 +6,8 @@ export const DIFFICULTY = {
     fireChance: 0.8, boostChance: 0.25, retarget: 0.55,
   },
   normal: {
-    label: 'NORMAL', reaction: 0.28, aimJitter: 0.05, range: 39, throttle: 0.93,
-    fireChance: 0.95, boostChance: 0.6, retarget: 0.4,
+    label: 'NORMAL', reaction: 0.3, aimJitter: 0.07, range: 38, throttle: 0.93,
+    fireChance: 0.9, boostChance: 0.6, retarget: 0.4,
   },
   hard: {
     label: 'INSANE', reaction: 0.12, aimJitter: 0.022, range: 48, throttle: 1,
@@ -58,7 +58,12 @@ export class Bot {
     }
 
     if (this.retarget <= 0 || !this.target || !this.target.alive) {
-      const nextTarget = this.game.findNearestEnemy(k, k.pos, 400);
+      let nextTarget = this.game.findNearestEnemy(k, k.pos, 400);
+      // Spread the aggro around so one kart doesn't get mobbed every time.
+      if (Math.random() < 0.3) {
+        const others = this.game.karts.filter((other) => other !== k && other.alive);
+        if (others.length) nextTarget = others[Math.floor(Math.random() * others.length)];
+      }
       if (nextTarget !== this.target) this.reaction = this.profile.reaction;
       this.target = nextTarget;
       this.retarget = this.profile.retarget + Math.random() * 0.25;

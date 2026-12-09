@@ -23,7 +23,7 @@ try {
 
   const samples = [];
   const t0 = Date.now();
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 3; i++) {
     await sleep(5000);
     samples.push(await page.evaluate(() => {
       const g = window.__game;

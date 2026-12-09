@@ -12,8 +12,8 @@ export const WEAPON_DEFS = {
     speed: 92, spread: 0.115, color: 0xffc46b, kind: 'bullet', sfx: 'shotgun', pellets: 7,
   },
   minigun: {
-    name: 'MINIGUN', icon: '🌀', ammo: 90, cooldown: 0.052, damage: 6,
-    speed: 118, spread: 0.05, color: 0xc9ff6a, kind: 'bullet', sfx: 'shoot', pellets: 1,
+    name: 'MINIGUN', icon: '🌀', ammo: 90, cooldown: 0.06, damage: 5,
+    speed: 118, spread: 0.055, color: 0xc9ff6a, kind: 'bullet', sfx: 'shoot', pellets: 1,
   },
   rocket: {
     name: 'ROCKETS', icon: '🚀', ammo: 3, cooldown: 0.85, damage: 55,
@@ -415,6 +415,11 @@ export class Kart {
 
   takeDamage(amount, source = null) {
     if (!this.alive || this.invuln > 0) return;
+    if (this.isPlayer && source && source !== this) {
+      const diff = this.game.settings?.difficulty;
+      const reduction = diff === 'easy' ? 0.5 : diff === 'hard' ? 1 : 0.72;
+      amount *= reduction;
+    }
     this.health -= amount;
     this.flash = 0.16;
     if (source && source !== this) {
